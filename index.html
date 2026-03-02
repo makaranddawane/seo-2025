@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Performance Presentation</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0a1628',
+            navyLight: '#1a2d4a',
+            gold: '#d4a853',
+            goldLight: '#e8c97a',
+            slate: '#64748b'
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .slide { display: none; }
+    .slide.active { display: flex; }
+    .kpi-card { 
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(212, 168, 83, 0.15);
+    }
+    .chart-bar {
+      transition: width 1s ease-out;
+    }
+    .pie-segment {
+      transition: transform 0.3s ease;
+    }
+    .pie-segment:hover {
+      transform: scale(1.05);
+    }
+    .nav-dot {
+      transition: all 0.3s ease;
+    }
+    .nav-dot.active {
+      width: 32px;
+      border-radius: 9999px;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes countUp {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    .stagger-6 { animation-delay: 0.6s; }
+    .gradient-text {
+      background: linear-gradient(135deg, #d4a853 0%, #e8c97a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-navy font-sans text-white overflow-auto">
+  <div id="app-wrapper" class="w-full h-full flex flex-col"><!-- Slide 1: Cover -->
+   <div id="slide-1" class="slide active flex-col items-center justify-center h-full w-full relative overflow-hidden" style="min-height: 100%;"><!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+     <svg class="w-full h-full" viewbox="0 0 100 100" preserveaspectratio="none"><defs>
+       <pattern id="grid" width="10" height="10" patternunits="userSpaceOnUse">
+        <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#d4a853" stroke-width="0.5" />
+       </pattern>
+      </defs> <rect width="100" height="100" fill="url(#grid)" />
+     </svg>
+    </div><!-- Decorative Elements -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-gold/20 to-transparent rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-navyLight/50 to-transparent rounded-full blur-3xl"></div>
+    <div class="relative z-10 text-center px-8 max-w-5xl mx-auto"><!-- Logo Placeholder -->
+     <div class="mb-8 animate-fade-in">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-gold to-goldLight shadow-lg shadow-gold/20">
+       <svg class="w-10 h-10 text-navy" fill="currentColor" viewbox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+       </svg>
+      </div>
+     </div>
+     <h1 class="font-display text-5xl md:text-6xl font-bold mb-8 animate-fade-in stagger-1" id="main-title" style="background: linear-gradient(135deg, #d4a853 0%, #e8c97a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Market Research &amp; SEO Strategy 2025</h1>
+     <div class="flex flex-wrap justify-center gap-4 mb-12 animate-fade-in stagger-3"><span class="px-4 py-2 bg-white/5 rounded-full text-sm text-slate border border-white/10">Keyword Optimization</span> <span class="px-4 py-2 bg-white/5 rounded-full text-sm text-slate border border-white/10">Lead Growth</span> <span class="px-4 py-2 bg-white/5 rounded-full text-sm text-slate border border-white/10">Ranking Improvement</span> <span class="px-4 py-2 bg-white/5 rounded-full text-sm text-slate border border-white/10">Technical SEO Strategy</span>
+     </div>
+     <div class="animate-fade-in stagger-4">
+      <p class="text-slate text-lg" id="company-display">Your Company</p>
+      <p class="text-white/60 text-sm mt-2" id="presenter-display"></p>
+     </div>
+    </div><!-- Speaker Notes Indicator --> <button onclick="toggleNotes(1)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+     </svg></button> <!-- Speaker Notes Panel -->
+    <div id="notes-1" class="hidden absolute bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl">
+     <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+     <p class="text-sm text-slate leading-relaxed">"Good morning. Today, I'll be presenting a comprehensive review of our 2025 SEO performance. This report covers our strategy execution, ranking growth, lead generation, and the technical optimizations that have driven our success. We'll look at how we've turned data into actionable insights and delivered measurable business impact."</p>
+    </div>
+   </div><!-- Slide 2: Executive Summary -->
+   <div id="slide-2" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-8">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">Executive Summary</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">2025 Performance Metrics at a Glance</h2>
+     </div><!-- Key Performance Indicators -->
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+      <!-- KPI 1: Keywords -->
+      <div class="kpi-card bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <div class="flex items-start justify-between mb-4">
+        <div class="p-3 bg-gold/10 rounded-xl">
+         <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+         </svg>
+        </div><span class="flex items-center text-emerald-400 text-sm font-medium">
+         <svg class="w-4 h-4 mr-1" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+         </svg> +12% YoY </span>
+       </div>
+       <p class="text-slate text-sm mb-2">Keywords Managed</p>
+       <p class="text-5xl font-bold text-white mb-1">7,150<span class="text-gold text-3xl">+</span></p>
+       <p class="text-xs text-slate">Across 10+ sub-categories</p>
+      </div><!-- KPI 2: Leads Generated -->
+      <div class="kpi-card bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <div class="flex items-start justify-between mb-4">
+        <div class="p-3 bg-emerald-500/10 rounded-xl">
+         <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+         </svg>
+        </div><span class="flex items-center text-emerald-400 text-sm font-medium">
+         <svg class="w-4 h-4 mr-1" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+         </svg> +32% vs Baseline </span>
+       </div>
+       <p class="text-slate text-sm mb-2">Leads Generated (4 months)</p>
+       <p class="text-5xl font-bold text-white mb-1">3,281</p>
+       <p class="text-xs text-slate">Sep-Dec: ~820 leads/month avg</p>
+      </div><!-- KPI 3: Top Rankings -->
+      <div class="kpi-card bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <div class="flex items-start justify-between mb-4">
+        <div class="p-3 bg-amber-500/10 rounded-xl">
+         <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+         </svg>
+        </div><span class="flex items-center text-emerald-400 text-sm font-medium">
+         <svg class="w-4 h-4 mr-1" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+         </svg> +44% Growth </span>
+       </div>
+       <p class="text-slate text-sm mb-2">Top 3 + Top 10 Rankings</p>
+       <p class="text-5xl font-bold text-white mb-1">820<span class="text-gold text-3xl">+</span></p>
+       <p class="text-xs text-slate">170 Top 3 | 650 Top 10</p>
+      </div><!-- KPI 4: High Performers -->
+      <div class="kpi-card bg-gradient-to-br from-emerald-500/10 to-emerald-500/5 rounded-2xl p-6 border border-emerald-500/20">
+       <div class="flex items-start justify-between mb-4">
+        <div class="p-3 bg-emerald-500/20 rounded-xl">
+         <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full">GREEN ZONE</span>
+       </div>
+       <p class="text-slate text-sm mb-2">High-Performing Keywords (RAG)</p>
+       <p class="text-5xl font-bold text-white mb-1">3,358</p>
+       <p class="text-xs text-slate">47% of portfolio | +34% improvement</p>
+      </div><!-- KPI 5: Content Quality -->
+      <div class="kpi-card bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <div class="flex items-start justify-between mb-4">
+        <div class="p-3 bg-blue-500/10 rounded-xl">
+         <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+         </svg>
+        </div><span class="flex items-center text-emerald-400 text-sm font-medium">
+         <svg class="w-4 h-4 mr-1" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+         </svg> +40% Improved </span>
+       </div>
+       <p class="text-slate text-sm mb-2">Reports Revamped</p>
+       <p class="text-5xl font-bold text-white mb-1">420<span class="text-gold text-3xl">+</span></p>
+       <p class="text-xs text-slate">42% of target completion</p>
+      </div><!-- KPI 6: Ranking Improvement -->
+      <div class="kpi-card bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <div class="flex items-start justify-between mb-4">
+        <div class="p-3 bg-purple-500/10 rounded-xl">
+         <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+         </svg>
+        </div><span class="flex items-center text-emerald-400 text-sm font-medium">
+         <svg class="w-4 h-4 mr-1" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+         </svg> Average </span>
+       </div>
+       <p class="text-slate text-sm mb-2">Position Improvement</p>
+       <p class="text-5xl font-bold text-white mb-1">+18</p>
+       <p class="text-xs text-slate">Avg: Position 45 → Position 27</p>
+      </div>
+     </div><!-- Quick Stats Bar -->
+     <div class="bg-gradient-to-r from-gold/10 to-gold/5 rounded-2xl p-6 border border-gold/30 mb-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+       <div>
+        <p class="text-gold text-xs font-semibold uppercase tracking-wider">Core Sectors</p>
+        <p class="text-2xl font-bold text-white mt-1">Pharma + MedDevice</p>
+       </div>
+       <div>
+        <p class="text-gold text-xs font-semibold uppercase tracking-wider">Global Coverage</p>
+        <p class="text-2xl font-bold text-white mt-1">10+ Markets</p>
+       </div>
+       <div>
+        <p class="text-gold text-xs font-semibold uppercase tracking-wider">YoY Portfolio Growth</p>
+        <p class="text-2xl font-bold text-white mt-1">12%</p>
+       </div>
+       <div>
+        <p class="text-gold text-xs font-semibold uppercase tracking-wider">Avg Lead Value Impact</p>
+        <p class="text-2xl font-bold text-white mt-1">$2.5K+</p>
+       </div>
+      </div>
+     </div><!-- Speaker Notes --> <button onclick="toggleNotes(2)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+      <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg></button>
+     <div id="notes-2" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+      <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+      <p class="text-sm text-slate leading-relaxed">"In summary, our 2025 SEO strategy has been highly effective. We managed over 7,150 keywords, generating more than 3,280 leads in the last four months alone. Nearly half of our keywords are in our highest-performing 'Green' category, and we've secured over 170 keywords in the top 3 search positions. Our revamp efforts have yielded an average ranking improvement of 18 positions per keyword, showcasing the power of our optimization strategy."</p>
+     </div>
+    </div>
+   </div><!-- Slide 3: Project Scope -->
+   <div id="slide-3" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-8">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">Project Scope</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">A Multi-Faceted SEO Portfolio</h2>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8"><!-- Chart 1: Report Type Breakdown -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Report Type Breakdown</h3>
+       <div class="flex items-center justify-center mb-6">
+        <svg viewbox="0 0 200 200" class="w-48 h-48"><!-- HCRR Segment (81.5%) --> <circle cx="100" cy="100" r="80" fill="transparent" stroke="#d4a853" stroke-width="40" stroke-dasharray="410.5 502.65" stroke-dashoffset="0" class="pie-segment" transform="rotate(-90 100 100)" /> <!-- CRR Segment (18.5%) --> <circle cx="100" cy="100" r="80" fill="transparent" stroke="#1a2d4a" stroke-width="40" stroke-dasharray="92.15 502.65" stroke-dashoffset="-410.5" class="pie-segment" transform="rotate(-90 100 100)" /> <!-- Center circle --> <circle cx="100" cy="100" r="60" fill="#0a1628" /> <text x="100" y="95" text-anchor="middle" fill="white" font-size="14" font-weight="bold">
+          7,150+
+         </text> <text x="100" y="112" text-anchor="middle" fill="#64748b" font-size="10">
+          Total Reports
+         </text>
+        </svg>
+       </div>
+       <div class="space-y-3">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <div class="w-4 h-4 rounded bg-gold mr-3"></div><span class="text-sm">HCRR (High-Competition)</span>
+         </div><span class="text-gold font-semibold">5,850+ (81.5%)</span>
+        </div>
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <div class="w-4 h-4 rounded bg-navyLight mr-3"></div><span class="text-sm">CRR (Competitive)</span>
+         </div><span class="text-slate font-semibold">1,300+ (18.5%)</span>
+        </div>
+       </div>
+       <p class="mt-4 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Insight:</strong> The portfolio is heavily focused on High-Competition, High-Reward (HCRR) reports, indicating a growth-focused strategy.</p>
+      </div><!-- Chart 2: Sub-Category Performance -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Sub-Category Performance</h3>
+       <div class="space-y-4"><!-- Pharmaceutical -->
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Pharmaceutical</span> <span class="text-gold text-sm font-semibold">2,850+</span>
+         </div>
+         <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 85%"></div>
+         </div>
+        </div><!-- Medical Device -->
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Medical Device</span> <span class="text-gold text-sm font-semibold">1,920+</span>
+         </div>
+         <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 68%"></div>
+         </div>
+        </div><!-- Healthcare IT -->
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Healthcare IT</span> <span class="text-gold text-sm font-semibold">1,150+</span>
+         </div>
+         <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 52%"></div>
+         </div>
+        </div><!-- Life Sciences -->
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Life Sciences</span> <span class="text-gold text-sm font-semibold">780+</span>
+         </div>
+         <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 38%"></div>
+         </div>
+        </div><!-- Healthcare Services -->
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Healthcare Services</span> <span class="text-gold text-sm font-semibold">450+</span>
+         </div>
+         <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 24%"></div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Chart 3: Global Coverage -->
+      <div class="lg:col-span-2 bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Country Reports Coverage</h3>
+       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4"><!-- Country Cards -->
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇺🇸</span>
+         <p class="text-sm font-medium">United States</p>
+         <p class="text-xs text-gold">Primary Market</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇬🇧</span>
+         <p class="text-sm font-medium">United Kingdom</p>
+         <p class="text-xs text-slate">Major Market</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇨🇳</span>
+         <p class="text-sm font-medium">China</p>
+         <p class="text-xs text-slate">Growth Market</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇯🇵</span>
+         <p class="text-sm font-medium">Japan</p>
+         <p class="text-xs text-slate">Major Market</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇩🇪</span>
+         <p class="text-sm font-medium">Germany</p>
+         <p class="text-xs text-slate">EU Leader</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇫🇷</span>
+         <p class="text-sm font-medium">France</p>
+         <p class="text-xs text-slate">EU Market</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇦🇪</span>
+         <p class="text-sm font-medium">GCC Region</p>
+         <p class="text-xs text-slate">Emerging</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇮🇳</span>
+         <p class="text-sm font-medium">India</p>
+         <p class="text-xs text-slate">High Growth</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🇪🇸</span>
+         <p class="text-sm font-medium">Spain</p>
+         <p class="text-xs text-slate">EU Market</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5 hover:border-gold/30 transition-colors"><span class="text-2xl mb-2 block">🌍</span>
+         <p class="text-sm font-medium">Others</p>
+         <p class="text-xs text-slate">10+ Countries</p>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Insight:</strong> Demonstrates a global SEO strategy targeting key geographic markets across North America, Europe, Asia-Pacific, and emerging regions.</p>
+      </div>
+     </div><!-- Speaker Notes --> <button onclick="toggleNotes(3)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+      <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+      </svg></button>
+     <div id="notes-3" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+      <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+      <p class="text-sm text-slate leading-relaxed">"Our project scope is extensive and strategic. The majority of our 7,150 reports are High-Competition (HCRR), which are the biggest drivers of traffic and leads. The Pharmaceutical and Medical Device sub-categories form the core of our portfolio. Furthermore, our content strategy has a strong global footprint, with dedicated reports for over 10 major international markets, allowing us to capture demand worldwide."</p>
+     </div>
+    </div>
+   </div><!-- Slide 4: Ranking Performance -->
+   <div id="slide-4" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-8">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">Core Analysis</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">Ranking Performance &amp; Growth</h2>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8"><!-- Chart 1: Ranking Distribution -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Keyword Ranking Distribution</h3>
+       <div class="space-y-4">
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Top 3 Positions</span> <span class="text-gold text-sm font-semibold">170+</span>
+         </div>
+         <div class="h-4 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full" style="width: 90%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Top 10 Positions</span> <span class="text-gold text-sm font-semibold">650+</span>
+         </div>
+         <div class="h-4 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 65%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Top 20 Positions</span> <span class="text-gold text-sm font-semibold">1,700+</span>
+         </div>
+         <div class="h-4 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 45%"></div>
+         </div>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Insight:</strong> Strong performance with solid foundation in top 20, clear path for further improvement.</p>
+      </div><!-- Chart 2: Top Performing Keywords -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Top 10 Performing Keywords</h3>
+       <div class="space-y-3 max-h-96 overflow-y-auto">
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Ayurveda Market</span> <span class="text-emerald-400 font-semibold text-sm">#2</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Botox Market</span> <span class="text-emerald-400 font-semibold text-sm">#9</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Gene Therapy Market</span> <span class="text-emerald-400 font-semibold text-sm">#11</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Medical Devices Market</span> <span class="text-gold font-semibold text-sm">#21</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">CAR T Cell Therapy Market</span> <span class="text-gold font-semibold text-sm">#24</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Plasma Fractionation Market</span> <span class="text-gold font-semibold text-sm">#31</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Robotic Surgery Market</span> <span class="text-gold font-semibold text-sm">#35</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Precision Medicine Market</span> <span class="text-gold font-semibold text-sm">#38</span>
+        </div>
+       </div>
+       <p class="mt-4 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Insight:</strong> Optimization strategy propelled major industry keywords to top search results.</p>
+      </div><!-- Chart 3: Ranking Trend -->
+      <div class="lg:col-span-2 bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Ranking Improvement Trend (6-Month Sample)</h3>
+       <div class="flex items-end justify-center h-64 gap-3 px-4">
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-gold/80 to-gold rounded-t-lg" style="height: 20%"></div>
+         <p class="text-xs text-slate mt-2">Month 1</p>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-gold/70 to-goldLight rounded-t-lg" style="height: 32%"></div>
+         <p class="text-xs text-slate mt-2">Month 2</p>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-gold/60 to-goldLight rounded-t-lg" style="height: 45%"></div>
+         <p class="text-xs text-slate mt-2">Month 3</p>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-emerald-500/60 to-emerald-400 rounded-t-lg" style="height: 62%"></div>
+         <p class="text-xs text-slate mt-2">Month 4</p>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-emerald-500/70 to-emerald-400 rounded-t-lg" style="height: 75%"></div>
+         <p class="text-xs text-slate mt-2">Month 5</p>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-emerald-500/80 to-emerald-300 rounded-t-lg" style="height: 90%"></div>
+         <p class="text-xs text-slate mt-2">Month 6</p>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4 text-center"><strong class="text-gold">Clear Upward Trend:</strong> Average ranking of 50 revamped keywords improving month-over-month, demonstrating consistent optimization results.</p>
+      </div>
+     </div>
+    </div><!-- Speaker Notes --> <button onclick="toggleNotes(4)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+     </svg></button>
+    <div id="notes-4" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+     <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+     <p class="text-sm text-slate leading-relaxed">"Our ranking analysis reveals a powerful story of growth. We have over 170 keywords in the top 3 positions and 650 in the top 10. This demonstrates our ability to compete and win for highly relevant search terms. For instance, our 'Ayurveda Market' report is now ranking at number 2. More importantly, the trend line shows that our continuous optimization work is paying off, with the average ranking of our revamped keywords improving month over month."</p>
+    </div>
+   </div><!-- Slide 5: RAG Performance -->
+   <div id="slide-5" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-8">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">RAG Analysis</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">From 'Needs Work' to 'High Performer'</h2>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8"><!-- Chart 1: All-Time RAG Distribution -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">All-Time RAG Distribution</h3>
+       <div class="flex items-center justify-center mb-6">
+        <svg viewbox="0 0 200 200" class="w-48 h-48"><!-- Green Segment (47%) --> <circle cx="100" cy="100" r="80" fill="transparent" stroke="#10b981" stroke-width="40" stroke-dasharray="296.5 631.4" stroke-dashoffset="0" class="pie-segment" transform="rotate(-90 100 100)" /> <!-- Amber Segment (43%) --> <circle cx="100" cy="100" r="80" fill="transparent" stroke="#f59e0b" stroke-width="40" stroke-dasharray="271.3 631.4" stroke-dashoffset="-296.5" class="pie-segment" transform="rotate(-90 100 100)" /> <!-- Red Segment (10%) --> <circle cx="100" cy="100" r="80" fill="transparent" stroke="#ef4444" stroke-width="40" stroke-dasharray="63.14 631.4" stroke-dashoffset="-567.8" class="pie-segment" transform="rotate(-90 100 100)" /> <!-- Center circle --> <circle cx="100" cy="100" r="60" fill="#0a1628" /> <text x="100" y="95" text-anchor="middle" fill="white" font-size="14" font-weight="bold">
+          7,158
+         </text> <text x="100" y="112" text-anchor="middle" fill="#64748b" font-size="10">
+          Total Keywords
+         </text>
+        </svg>
+       </div>
+       <div class="space-y-3">
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <div class="w-4 h-4 rounded bg-emerald-500 mr-3"></div><span class="text-sm">Green (High Performing)</span>
+         </div><span class="text-emerald-400 font-semibold">3,358 (47%)</span>
+        </div>
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <div class="w-4 h-4 rounded bg-amber-500 mr-3"></div><span class="text-sm">Amber (Moderate)</span>
+         </div><span class="text-amber-400 font-semibold">3,100+ (43%)</span>
+        </div>
+        <div class="flex items-center justify-between">
+         <div class="flex items-center">
+          <div class="w-4 h-4 rounded bg-red-500 mr-3"></div><span class="text-sm">Red (Needs Improvement)</span>
+         </div><span class="text-red-400 font-semibold">700+ (10%)</span>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Insight:</strong> Majority of portfolio performing well, but 43% in "Amber" represents major opportunity for improvement.</p>
+      </div><!-- Chart 2: Post-Revamp Improvement -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Final Revamp Impact (Est.)</h3>
+       <div class="space-y-6">
+        <div>
+         <p class="text-sm font-medium mb-4">Before Revamp (Target Sample)</p>
+         <div class="flex gap-2 mb-3">
+          <div class="flex-1 h-12 bg-red-500/30 rounded-lg flex items-center justify-center">
+           <span class="text-xs text-red-200 font-semibold">40%</span>
+          </div>
+          <div class="flex-1 h-12 bg-amber-500/30 rounded-lg flex items-center justify-center">
+           <span class="text-xs text-amber-200 font-semibold">50%</span>
+          </div>
+          <div class="flex-1 h-12 bg-emerald-500/30 rounded-lg flex items-center justify-center">
+           <span class="text-xs text-emerald-200 font-semibold">10%</span>
+          </div>
+         </div>
+         <div class="flex gap-1 text-xs text-slate">
+          <span>Red</span> <span class="flex-1 text-center">Amber</span> <span class="text-right">Green</span>
+         </div>
+        </div>
+        <div class="border-t border-white/10 pt-6">
+         <p class="text-sm font-medium mb-4">After Revamp (Estimated)</p>
+         <div class="flex gap-2 mb-3">
+          <div class="flex-1 h-12 bg-red-500/20 rounded-lg flex items-center justify-center">
+           <span class="text-xs text-red-200 font-semibold">8%</span>
+          </div>
+          <div class="flex-1 h-12 bg-amber-500/30 rounded-lg flex items-center justify-center">
+           <span class="text-xs text-amber-200 font-semibold">28%</span>
+          </div>
+          <div class="flex-1 h-12 bg-emerald-500/50 rounded-lg flex items-center justify-center">
+           <span class="text-xs text-emerald-100 font-semibold">64%</span>
+          </div>
+         </div>
+         <div class="flex gap-1 text-xs text-slate">
+          <span>Red</span> <span class="flex-1 text-center">Amber</span> <span class="text-right">Green</span>
+         </div>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Estimated Result:</strong> 40% improvement rate moving Amber/Red to Green status.</p>
+      </div>
+     </div>
+    </div><!-- Speaker Notes --> <button onclick="toggleNotes(5)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+     </svg></button>
+    <div id="notes-5" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+     <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+     <p class="text-sm text-slate leading-relaxed">"The RAG system is our health check. It shows 47% of our keywords are 'Green'—our top performers. But the real story is in the 'Amber' segment. These 3,100 keywords are our low-hanging fruit. Our 'Final Revamp' initiative is specifically designed to target these. We've seen that a systematic revamp can shift 40% or more of these 'Amber' reports into the 'Green' zone, which directly translates to increased leads and revenue."</p>
+    </div>
+   </div><!-- Slide 6: Lead Generation -->
+   <div id="slide-6" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-8">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">Business Impact</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">Driving Lead Generation</h2>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8"><!-- Chart 1: Lead Trend -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Lead Generation Trend (4 Months)</h3>
+       <div class="flex items-end justify-between h-48 gap-3 px-2 mb-4">
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-gold/80 to-gold rounded-t-lg" style="height: 70%"></div>
+         <p class="text-xs text-slate mt-3">Sep</p>
+         <p class="text-sm font-semibold text-white">2,800</p>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-gold/75 to-goldLight rounded-t-lg" style="height: 78%"></div>
+         <p class="text-xs text-slate mt-3">Oct</p>
+         <p class="text-sm font-semibold text-white">3,050</p>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-emerald-500/75 to-emerald-400 rounded-t-lg" style="height: 86%"></div>
+         <p class="text-xs text-slate mt-3">Nov</p>
+         <p class="text-sm font-semibold text-white">3,280</p>
+        </div>
+        <div class="flex flex-col items-center flex-1">
+         <div class="w-full bg-gradient-to-t from-emerald-500/85 to-emerald-300 rounded-t-lg" style="height: 100%"></div>
+         <p class="text-xs text-slate mt-3">Dec</p>
+         <p class="text-sm font-semibold text-white">3,500</p>
+        </div>
+       </div>
+       <p class="mt-4 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Growth:</strong> 25% increase from Sep to Dec. Average 2.5% monthly growth rate.</p>
+      </div><!-- Chart 2: Top Lead Keywords -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Top 5 Lead-Generating Keywords</h3>
+       <div class="space-y-3">
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Medical Devices Market</span> <span class="text-emerald-400 font-semibold text-sm">153 leads</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Gene Therapy Market</span> <span class="text-emerald-400 font-semibold text-sm">68 leads</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Plasma Fractionation Market</span> <span class="text-gold font-semibold text-sm">64 leads</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Healthcare AI Market</span> <span class="text-gold font-semibold text-sm">45 leads</span>
+        </div>
+        <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg">
+         <span class="text-sm">Smart Medical Devices</span> <span class="text-gold font-semibold text-sm">31 leads</span>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Insight:</strong> High-level, category-defining keywords are strongest lead magnets.</p>
+      </div><!-- Chart 3: Lead by Sub-Category -->
+      <div class="lg:col-span-2 bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Lead Contribution by Sub-Category</h3>
+       <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <div class="p-4 bg-gradient-to-br from-emerald-500/20 to-emerald-500/10 rounded-lg border border-emerald-500/20">
+         <p class="text-xl font-bold text-emerald-400">1,240</p>
+         <p class="text-sm text-slate mt-1">Pharmaceutical</p>
+         <p class="text-xs text-emerald-300 mt-2">38% of total</p>
+        </div>
+        <div class="p-4 bg-gradient-to-br from-gold/20 to-gold/10 rounded-lg border border-gold/20">
+         <p class="text-xl font-bold text-gold">680</p>
+         <p class="text-sm text-slate mt-1">Medical Device</p>
+         <p class="text-xs text-goldLight mt-2">21% of total</p>
+        </div>
+        <div class="p-4 bg-gradient-to-br from-blue-500/20 to-blue-500/10 rounded-lg border border-blue-500/20">
+         <p class="text-xl font-bold text-blue-400">420</p>
+         <p class="text-sm text-slate mt-1">Healthcare IT</p>
+         <p class="text-xs text-blue-300 mt-2">13% of total</p>
+        </div>
+        <div class="p-4 bg-gradient-to-br from-purple-500/20 to-purple-500/10 rounded-lg border border-purple-500/20">
+         <p class="text-xl font-bold text-purple-400">280</p>
+         <p class="text-sm text-slate mt-1">Life Sciences</p>
+         <p class="text-xs text-purple-300 mt-2">8% of total</p>
+        </div>
+        <div class="p-4 bg-gradient-to-br from-cyan-500/20 to-cyan-500/10 rounded-lg border border-cyan-500/20">
+         <p class="text-xl font-bold text-cyan-400">180</p>
+         <p class="text-sm text-slate mt-1">Healthcare Services</p>
+         <p class="text-xs text-cyan-300 mt-2">5% of total</p>
+        </div>
+        <div class="p-4 bg-gradient-to-br from-white/10 to-white/5 rounded-lg border border-white/10">
+         <p class="text-xl font-bold text-slate">401</p>
+         <p class="text-sm text-slate mt-1">Other Categories</p>
+         <p class="text-xs text-white/60 mt-2">15% of total</p>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Insight:</strong> Pharmaceutical and Medical Device reports contribute 59% of total leads, confirming core portfolio strategy effectiveness.</p>
+      </div>
+     </div>
+    </div><!-- Speaker Notes --> <button onclick="toggleNotes(6)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+     </svg></button>
+    <div id="notes-6" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+     <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+     <p class="text-sm text-slate leading-relaxed">"SEO success is ultimately measured by business impact, and our lead generation numbers tell a compelling story. In the last four months, we've seen a 25% growth in leads. The top-performing keywords like 'Medical Devices Market' and 'Gene Therapy Market' are major industry terms that our audience actively searches for. This confirms our strategy of targeting high-value, comprehensive topics is the right one."</p>
+    </div>
+   </div><!-- Navigation -->
+   <div class="fixed bottom-6 left-1/2 transform -translate-x-1/2 flex items-center gap-4 px-6 py-3 bg-navyLight/90 backdrop-blur-lg rounded-full border border-white/10 shadow-2xl z-50"><button onclick="prevSlide()" class="p-2 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+     </svg></button>
+    <div class="flex items-center gap-2"><button onclick="goToSlide(1)" class="nav-dot w-3 h-3 rounded-full bg-gold active" data-slide="1"></button> <button onclick="goToSlide(2)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="2"></button> <button onclick="goToSlide(3)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="3"></button> <button onclick="goToSlide(4)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="4"></button> <button onclick="goToSlide(5)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="5"></button> <button onclick="goToSlide(6)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="6"></button> <button onclick="goToSlide(7)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="7"></button> <button onclick="goToSlide(8)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="8"></button> <button onclick="goToSlide(9)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="9"></button> <button onclick="goToSlide(10)" class="nav-dot w-3 h-3 rounded-full bg-white/20 hover:bg-white/40 transition-colors" data-slide="10"></button>
+    </div><button onclick="nextSlide()" class="p-2 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+     </svg></button>
+    <div class="w-px h-6 bg-white/10"></div><span class="text-sm text-slate"><span id="current-slide">1</span> / 10</span>
+   </div><!-- Slide 7: Strategy & Optimization -->
+   <div id="slide-7" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-8">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">Methodology</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">The Strategy Behind Rankings</h2>
+     </div>
+     <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-8 border border-white/10">
+      <div class="space-y-6"><!-- Step 1 -->
+       <div class="flex items-start gap-6">
+        <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-gold/20 to-gold/10 flex items-center justify-center border border-gold/30">
+         <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-semibold mb-2">Keyword Analysis &amp; Targeting</h3>
+         <p class="text-slate text-sm mb-3">Identified high-value keywords across 10+ sub-categories using data-driven research and competitive analysis.</p><span class="inline-block px-3 py-1 bg-gold/10 text-gold text-xs font-semibold rounded-full border border-gold/20">Foundation</span>
+        </div>
+       </div><!-- Arrow -->
+       <div class="flex justify-center py-2">
+        <svg class="w-6 h-6 text-gold/40 transform rotate-90" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+       </div><!-- Step 2 -->
+       <div class="flex items-start gap-6">
+        <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-gold/20 to-gold/10 flex items-center justify-center border border-gold/30">
+         <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-semibold mb-2">Content Refinement &amp; Working Titles</h3>
+         <p class="text-slate text-sm mb-3">Shifted strategy from simple extensions to "Working Titles" (active strategy) for 40% of reports, dramatically improving quality and relevance.</p><span class="inline-block px-3 py-1 bg-gold/10 text-gold text-xs font-semibold rounded-full border border-gold/20">40% Improved</span>
+        </div>
+       </div><!-- Arrow -->
+       <div class="flex justify-center py-2">
+        <svg class="w-6 h-6 text-gold/40 transform rotate-90" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+       </div><!-- Step 3 -->
+       <div class="flex items-start gap-6">
+        <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/10 flex items-center justify-center border border-emerald-500/30">
+         <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.658 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-semibold mb-2">Strategic Internal Linking</h3>
+         <p class="text-slate text-sm mb-3">Executed structured internal linking plan. 65% of reports now have "Done" or "2.0+" status, connecting to high-value pages and improving authority flow.</p><span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-full border border-emerald-500/30">65% Complete</span>
+        </div>
+       </div><!-- Arrow -->
+       <div class="flex justify-center py-2">
+        <svg class="w-6 h-6 text-gold/40 transform rotate-90" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+       </div><!-- Step 4 -->
+       <div class="flex items-start gap-6">
+        <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/10 flex items-center justify-center border border-emerald-500/30">
+         <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-semibold mb-2">Final Revamp Execution</h3>
+         <p class="text-slate text-sm mb-3">Systematically updated 420+ reports, transforming them into current, high-quality assets meeting today's search standards and user expectations.</p><span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-full border border-emerald-500/30">420+ Revamped</span>
+        </div>
+       </div><!-- Arrow -->
+       <div class="flex justify-center py-2">
+        <svg class="w-6 h-6 text-gold/40 transform rotate-90" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+       </div><!-- Step 5 -->
+       <div class="flex items-start gap-6">
+        <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-500/10 flex items-center justify-center border border-emerald-500/30">
+         <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-semibold mb-2">Ranking &amp; Lead Growth</h3>
+         <p class="text-slate text-sm mb-3">The culmination of all optimization efforts resulting in 40% improved rankings, 32% increased leads, and 44% more top-10 positions.</p><span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs font-semibold rounded-full border border-emerald-500/30">+44% Top 10</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Speaker Notes --> <button onclick="toggleNotes(7)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+     </svg></button>
+    <div id="notes-7" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+     <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+     <p class="text-sm text-slate leading-relaxed">"Our success is the result of a repeatable, data-driven process. It starts with rigorous keyword analysis and is followed by deep content refinement, where we moved from simple extensions to a dedicated 'Working Titles' strategy. We then implemented a robust internal linking framework, connecting our best content. The 'Final Revamp' initiative was the engine that drove this, systematically updating older reports to meet today's search standards and user expectations."</p>
+    </div>
+   </div><!-- Slide 8: Technical Implementation -->
+   <div id="slide-8" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-8">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">Behind the Scenes</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">Technical Excellence</h2>
+     </div>
+     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8"><!-- Metric 1: Revamp Completion -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Revamp Completion Rate</h3>
+       <div class="mb-6">
+        <div class="flex justify-between mb-3"><span class="text-sm text-slate">Target: 1,000 Reports</span> <span class="text-gold font-semibold">42%</span>
+        </div>
+        <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+         <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 42%"></div>
+        </div>
+       </div>
+       <div class="p-4 bg-gold/10 rounded-lg border border-gold/20">
+        <p class="text-emerald-400 font-semibold text-lg">420+</p>
+        <p class="text-slate text-xs mt-1">Reports Completed</p>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Status:</strong> On track with significant impact already realized.</p>
+      </div><!-- Metric 2: Internal Linking -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Internal Linking Optimization</h3>
+       <div class="space-y-4">
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">"Done" Status</span> <span class="text-emerald-400 font-semibold">65%</span>
+         </div>
+         <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-full" style="width: 65%"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between mb-2"><span class="text-sm">Pending</span> <span class="text-gold font-semibold">35%</span>
+         </div>
+         <div class="h-3 bg-white/5 rounded-full overflow-hidden">
+          <div class="chart-bar h-full bg-gradient-to-r from-gold to-goldLight rounded-full" style="width: 35%"></div>
+         </div>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Status:</strong> Strong foundation with next phase identified.</p>
+      </div><!-- Metric 3: Timeline -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <h3 class="text-xl font-semibold mb-6">Batching Strategy Timeline</h3>
+       <div class="space-y-3">
+        <div class="p-3 bg-emerald-500/20 rounded-lg border border-emerald-500/30">
+         <p class="text-emerald-300 font-semibold text-sm">Operations Weeks</p>
+         <p class="text-xs text-slate mt-1">Ongoing content pipeline</p>
+        </div>
+        <div class="p-3 bg-gold/20 rounded-lg border border-gold/30">
+         <p class="text-gold font-semibold text-sm">Revamp Sprints</p>
+         <p class="text-xs text-slate mt-1">Deep-dive optimization</p>
+        </div>
+        <div class="p-3 bg-blue-500/20 rounded-lg border border-blue-500/30">
+         <p class="text-blue-300 font-semibold text-sm">Trend Analysis</p>
+         <p class="text-xs text-slate mt-1">Performance monitoring</p>
+        </div>
+       </div>
+       <p class="mt-6 text-xs text-slate border-t border-white/10 pt-4"><strong class="text-gold">Approach:</strong> Alternating cycles ensure efficiency without disruption.</p>
+      </div>
+     </div>
+    </div><!-- Speaker Notes --> <button onclick="toggleNotes(8)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+     </svg></button>
+    <div id="notes-8" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+     <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+     <p class="text-sm text-slate leading-relaxed">"Behind the creative work of content is a solid technical and project management framework. We've successfully completed over 40% of our major revamp project, which is already driving results. Our internal linking, a key technical SEO factor, is 'Done' for nearly two-thirds of the site. Furthermore, our 'batching' strategy—alternating between ongoing operational tasks and focused revamp sprints—allowed us to work efficiently without disrupting our core content pipeline."</p>
+    </div>
+   </div><!-- Slide 9: Before & After Impact -->
+   <div id="slide-9" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-8">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">Key Results</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">The Impact: Before vs. After</h2>
+     </div>
+     <div class="space-y-6"><!-- Metric 1: Average Ranking -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+         <p class="text-slate text-sm mb-2">Before Optimization</p>
+         <p class="text-4xl font-bold text-slate">Position 45</p>
+        </div>
+        <div class="flex items-center justify-center">
+         <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-slate text-sm mb-2">After Optimization</p>
+         <p class="text-4xl font-bold text-emerald-400">Position 27</p>
+        </div>
+        <div class="md:col-span-3 flex items-center justify-center pt-4">
+         <div class="px-6 py-3 bg-emerald-500/20 rounded-lg border border-emerald-500/30">
+          <p class="text-emerald-300 font-bold text-2xl">+40% <span class="text-base font-normal text-emerald-300">Improvement</span></p>
+         </div>
+        </div>
+       </div>
+       <p class="text-xs text-slate border-t border-white/10 mt-6 pt-4"><strong class="text-gold">Metric:</strong> Average ranking of target keywords</p>
+      </div><!-- Metric 2: Monthly Leads -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+         <p class="text-slate text-sm mb-2">Before Optimization</p>
+         <p class="text-4xl font-bold text-slate">2,500</p>
+         <p class="text-xs text-slate mt-1">leads/month</p>
+        </div>
+        <div class="flex items-center justify-center">
+         <svg class="w-8 h-8 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+         </svg>
+        </div>
+        <div>
+         <p class="text-slate text-sm mb-2">After Optimization</p>
+         <p class="text-4xl font-bold text-emerald-400">3,300</p>
+         <p class="text-xs text-slate mt-1">leads/month</p>
+        </div>
+        <div class="md:col-span-3 flex items-center justify-center pt-4">
+         <div class="px-6 py-3 bg-emerald-500/20 rounded-lg border border-emerald-500/30">
+          <p class="text-emerald-300 font-bold text-2xl">+32% <span class="text-base font-normal text-emerald-300">Increase</span></p>
+         </div>
+        </div>
+       </div>
+       <p class="text-xs text-slate border-t border-white/10 mt-6 pt-4"><strong class="text-gold">Metric:</strong> Average monthly lead volume</p>
+      </div><!-- Metric 3 & 4: RAG & Top 10 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- RAG Performance -->
+       <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+        <div class="space-y-4">
+         <div>
+          <p class="text-slate text-sm mb-2">Before: Green Performance</p>
+          <p class="text-3xl font-bold text-slate">35%</p>
+         </div>
+         <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-slate to-slate" style="width: 35%"></div>
+         </div>
+         <div>
+          <p class="text-slate text-sm mb-2">After: Green Performance</p>
+          <p class="text-3xl font-bold text-emerald-400">47%</p>
+         </div>
+         <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400" style="width: 47%"></div>
+         </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/10">
+         <p class="text-emerald-300 font-bold text-xl">+34% <span class="text-sm font-normal text-slate">Improvement</span></p>
+        </div>
+       </div><!-- Top 10 Rankings -->
+       <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10">
+        <div class="space-y-4">
+         <div>
+          <p class="text-slate text-sm mb-2">Before: Reports in Top 10</p>
+          <p class="text-3xl font-bold text-slate">450</p>
+         </div>
+         <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-slate to-slate" style="width: 45%"></div>
+         </div>
+         <div>
+          <p class="text-slate text-sm mb-2">After: Reports in Top 10</p>
+          <p class="text-3xl font-bold text-emerald-400">650</p>
+         </div>
+         <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+          <div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400" style="width: 65%"></div>
+         </div>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/10">
+         <p class="text-emerald-300 font-bold text-xl">+44% <span class="text-sm font-normal text-slate">Growth</span></p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Speaker Notes --> <button onclick="toggleNotes(9)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+     </svg></button>
+    <div id="notes-9" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+     <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+     <p class="text-sm text-slate leading-relaxed">"This slide is the most important one. It shows the direct, measurable impact of our strategy. By taking a structured approach to content, technical SEO, and project management, we've moved the needle on every single key performance indicator. Average ranking improved by 40%, monthly leads are up by 32%, and the number of top-10 ranking reports has surged by 44%. This isn't just correlation; this is causation driven by our team's focused effort."</p>
+    </div>
+   </div><!-- Slide 10: Key Achievements -->
+   <div id="slide-10" class="slide flex-col h-full w-full p-8 md:p-12 overflow-auto" style="min-height: 100%;">
+    <div class="max-w-7xl mx-auto w-full">
+     <div class="mb-12">
+      <p class="text-gold text-sm font-medium tracking-wider uppercase mb-2">2025 Summary</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold">A Year of SEO Excellence</h2>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Achievement 1: Portfolio Scale -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10 hover:border-gold/30 transition-colors group">
+       <div class="flex items-start gap-4">
+        <div class="p-3 bg-gold/10 rounded-xl group-hover:scale-110 transition-transform">
+         <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-lg font-semibold mb-2">Scaled Portfolio</h3>
+         <p class="text-sm text-slate">Managed over 7,150 keywords, establishing dominance in pharmaceutical and medical device sectors.</p>
+        </div>
+       </div>
+      </div><!-- Achievement 2: Revenue Generation -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10 hover:border-gold/30 transition-colors group">
+       <div class="flex items-start gap-4">
+        <div class="p-3 bg-emerald-500/10 rounded-xl group-hover:scale-110 transition-transform">
+         <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-lg font-semibold mb-2">Drove Revenue</h3>
+         <p class="text-sm text-slate">Generated 3,281 leads in the last four months alone, a 32% increase from baseline.</p>
+        </div>
+       </div>
+      </div><!-- Achievement 3: Search Dominance -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10 hover:border-gold/30 transition-colors group">
+       <div class="flex items-start gap-4">
+        <div class="p-3 bg-amber-500/10 rounded-xl group-hover:scale-110 transition-transform">
+         <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-lg font-semibold mb-2">Search Dominance</h3>
+         <p class="text-sm text-slate">Secured Top 3 rankings for 170+ keywords and Top 10 rankings for 650+ keywords.</p>
+        </div>
+       </div>
+      </div><!-- Achievement 4: Content Improvement -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10 hover:border-gold/30 transition-colors group">
+       <div class="flex items-start gap-4">
+        <div class="p-3 bg-blue-500/10 rounded-xl group-hover:scale-110 transition-transform">
+         <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-lg font-semibold mb-2">Content Excellence</h3>
+         <p class="text-sm text-slate">Moved 47% of portfolio into 'Green' high-performance zone, a 34% improvement over baseline.</p>
+        </div>
+       </div>
+      </div><!-- Achievement 5: Global Expansion -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10 hover:border-gold/30 transition-colors group">
+       <div class="flex items-start gap-4">
+        <div class="p-3 bg-purple-500/10 rounded-xl group-hover:scale-110 transition-transform">
+         <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h.5A2.5 2.5 0 0016 5.5V3.935m0 2.946a24.881 24.881 0 016.15 2.066M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 0a2 2 0 11-4 0 2 2 0 014 0z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-lg font-semibold mb-2">Global Expansion</h3>
+         <p class="text-sm text-slate">Successfully published and optimized reports for 10+ international markets, capturing global demand.</p>
+        </div>
+       </div>
+      </div><!-- Achievement 6: Strategic Execution -->
+      <div class="bg-gradient-to-br from-white/5 to-white/[0.02] rounded-2xl p-6 border border-white/10 hover:border-gold/30 transition-colors group">
+       <div class="flex items-start gap-4">
+        <div class="p-3 bg-cyan-500/10 rounded-xl group-hover:scale-110 transition-transform">
+         <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-lg font-semibold mb-2">Strategic Revamp</h3>
+         <p class="text-sm text-slate">Completed revamp of 420+ reports, directly contributing to ranking and lead growth.</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Summary Box -->
+     <div class="mt-12 bg-gradient-to-r from-gold/10 to-gold/5 rounded-2xl p-8 border border-gold/30">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+       <div class="flex flex-col items-center text-center">
+        <p class="text-4xl font-bold text-gold mb-2">44%</p>
+        <p class="text-slate text-sm">Increase in Top 10 Rankings</p>
+       </div>
+       <div class="flex flex-col items-center text-center">
+        <p class="text-4xl font-bold text-gold mb-2">32%</p>
+        <p class="text-slate text-sm">Growth in Lead Generation</p>
+       </div>
+       <div class="flex flex-col items-center text-center">
+        <p class="text-4xl font-bold text-gold mb-2">7,150+</p>
+        <p class="text-slate text-sm">Keywords Under Management</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Speaker Notes --> <button onclick="toggleNotes(10)" class="absolute bottom-6 right-6 p-3 bg-white/5 hover:bg-white/10 rounded-full transition-colors group">
+     <svg class="w-5 h-5 text-slate group-hover:text-gold transition-colors" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+     </svg></button>
+    <div id="notes-10" class="hidden fixed bottom-20 right-6 w-96 p-4 bg-navyLight/95 backdrop-blur-lg rounded-xl border border-white/10 shadow-2xl z-50">
+     <h4 class="text-gold font-semibold mb-2 text-sm">Speaker Notes</h4>
+     <p class="text-sm text-slate leading-relaxed">"In conclusion, 2025 has been a landmark year for our SEO performance. We've not only scaled our portfolio but have done so with a clear focus on quality and business impact. We've proven our ability to rank for highly competitive terms, drive qualified leads, and execute complex technical strategies. The foundation we've built this year positions us for even greater success in the coming year."</p>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      company_name: 'Market Research Future',
+      presenter_name: '',
+      primary_color: '#0a1628',
+      accent_color: '#d4a853',
+      text_color: '#ffffff',
+      font_family: 'Inter'
+    };
+
+    let currentSlide = 1;
+    const totalSlides = 10;
+
+    // Slide Navigation
+    function goToSlide(n) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-dot').forEach(d => {
+        d.classList.remove('active', 'bg-gold');
+        d.classList.add('bg-white/20');
+      });
+
+      currentSlide = n;
+      document.getElementById(`slide-${n}`).classList.add('active');
+
+      const activeDot = document.querySelector(`[data-slide="${n}"]`);
+      activeDot.classList.add('active', 'bg-gold');
+      activeDot.classList.remove('bg-white/20');
+
+      document.getElementById('current-slide').textContent = n;
+
+      // Hide all notes
+      for (let i = 1; i <= totalSlides; i++) {
+        const notes = document.getElementById(`notes-${i}`);
+        if (notes) notes.classList.add('hidden');
+      }
+    }
+
+    function nextSlide() {
+      const next = currentSlide < totalSlides ? currentSlide + 1 : 1;
+      goToSlide(next);
+    }
+
+    function prevSlide() {
+      const prev = currentSlide > 1 ? currentSlide - 1 : totalSlides;
+      goToSlide(prev);
+    }
+
+    function toggleNotes(slideNum) {
+      const notes = document.getElementById(`notes-${slideNum}`);
+      if (notes) notes.classList.toggle('hidden');
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // Element SDK Integration
+    async function onConfigChange(config) {
+      const companyDisplay = document.getElementById('company-display');
+      const presenterDisplay = document.getElementById('presenter-display');
+
+      if (companyDisplay) {
+        companyDisplay.textContent = config.company_name || defaultConfig.company_name;
+      }
+
+      if (presenterDisplay) {
+        presenterDisplay.textContent = config.presenter_name ? `Presented by ${config.presenter_name}` : '';
+      }
+
+      // Apply font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, Inter, sans-serif`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['company_name', config.company_name || defaultConfig.company_name],
+        ['presenter_name', config.presenter_name || defaultConfig.presenter_name]
+      ]);
+    }
+
+    // Initialize
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Initial render
+    onConfigChange(defaultConfig);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d60d91111b5f82b',t:'MTc3MjQ1OTE5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
